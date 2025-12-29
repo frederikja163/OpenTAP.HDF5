@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="Current">
+    <PropertyGroup>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <TargetFrameworkIdentifier></TargetFrameworkIdentifier>
+        <TargetFrameworkVersion></TargetFrameworkVersion>
+        <TargetFramework>net9</TargetFramework>
+        <DebugWith>TUI</DebugWith>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <OpenTapPackageDefinitionPath>package.xml</OpenTapPackageDefinitionPath>
+        <CreateOpenTapPackage>false</CreateOpenTapPackage>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <CreateOpenTapPackage>true</CreateOpenTapPackage>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="HDF5-CSharp" Version="1.19.1" />
+        <PackageReference Include="OpenTAP" Version="9.31.1"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(DebugWith)' == 'TUI' AND '$(Configuration)' == 'Debug'">
+        <OpenTapPackageReference Include="TUI" version="1"/>
+        <OpenTapPackageReference Include="Demonstration" version="9.1.0"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(DebugWith)' == 'Editor' AND '$(Configuration)' == 'Debug'">
+        <OpenTapPackageReference Include="Editor" version="9"/>
+        <OpenTapPackageReference Include="Demonstration" version="9.1.0"/>
+    </ItemGroup>
+
+</Project>
